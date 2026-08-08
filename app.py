@@ -49,7 +49,7 @@ app.secret_key = "kinetic_campus_secret_key_2026"
 DB_CONFIG = {
     "host":     "localhost",
     "user":     "root",
-    "password": "root",
+    "password": "",
     "database": "kinetic_db"
 }
 
@@ -557,6 +557,7 @@ def admin_dashboard():
                 """,
                 (ev["id"],)
             )
+            students = cur.fetchall()
             # Fetch student feedback for this event
             cur.execute(
                 """
